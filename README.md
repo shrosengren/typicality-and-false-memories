@@ -1,6 +1,6 @@
-# Typicality and False Memories — data
+# Typicality and False Memories — data and analysis code
 
-Data for the article *Typicality Predicts False Memories: Prototype Structure, Conceptual Spaces, and Associative Memory Illusions* (Högborg Rosengren & Gärdenfors, in preparation). The study is based on the first author's master's thesis at Lund University (2025).
+Data and analysis code for the article *Typicality Predicts False Memories: Prototype Structure, Conceptual Spaces, and Associative Memory Illusions* (Högborg Rosengren & Gärdenfors, in preparation). The study is based on the first author's master's thesis at Lund University (2025).
 
 Participants (U.S. residents recruited through Prolific) studied 32 randomly sampled members of each of three categories (birds, clothing, vegetables) for which Rosch (1975) reported Goodness-of-Example (GoE) norms. They recalled each list, then completed a recognition test of 96 words: 48 studied targets and 48 non-studied lures. Each word was shown for 2 s and spoken at the same time. Recognition responses used a four-point scale (1 = sure new, 2 = probably new, 3 = probably old, 4 = sure old). Data were collected in two waves (April and June 2025). The second wave added one sentence to the recognition instructions, asking participants to respond quickly without compromising accuracy.
 
@@ -16,6 +16,17 @@ Participants are coded `P01`–`P53` in order of participation. The codes are no
 | `data/participants.csv` | One row per participant: demographics and Prolific metadata. |
 | `data/stimuli.csv` | The stimulus set: the GoE norms of Rosch (1975, Table A1) for the three categories. |
 | `data/recall_correction_list.csv` | Manual spelling corrections applied to free-recall responses (semicolon-separated). |
+| `R/analysis.R` | The complete analysis: data processing, exclusions, the confirmatory tests, and the robustness checks reported in the article. |
+
+## Reproducing the analysis
+
+From the repository root:
+
+```bash
+Rscript R/analysis.R
+```
+
+The script needs R with the packages `tidyverse`, `lme4`, and `stringdist`. The article's results were computed with R 4.5.2, tidyverse 2.0.0, lme4 1.1.37, and stringdist 0.9.15. The run takes about a minute. The permutation tests use a fixed seed, so the results are exact. The script writes tidy trial-level data sets and the result tables to `output/` (not tracked). The results of the confirmatory tests are in `output/confirmatory_tests.csv`, and those of the robustness checks in `output/sensitivity_analyses.csv`.
 
 ## Codebook
 
@@ -85,4 +96,4 @@ Rosch, E. (1975). Cognitive representations of semantic categories. *Journal of 
 
 ## License
 
-The data are released under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0). If you use them, please cite the article. The GoE norms in `stimuli.csv` are from Rosch (1975) and should be cited to that source.
+The data and code are released under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0). If you use them, please cite the article. The GoE norms in `stimuli.csv` are from Rosch (1975) and should be cited to that source.
