@@ -537,7 +537,7 @@ async function experimentInit() {
   text_welcome_instructions = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_welcome_instructions',
-    text: 'FOR PROLIFIC PARTICIPANTS: Please ensure that the code above matches your Prolific ID so that we can register your participation in the study. If it does not match, you can try reloading the experiment, removing any parameters from the URL. If you encounter any technical issues, please take a screenshot and contact correspondence@himynameissimon.com for troubleshooting.',
+    text: 'FOR PROLIFIC PARTICIPANTS: Please ensure that the code above matches your Prolific ID so that we can register your participation in the study. If it does not match, you can try reloading the experiment, removing any parameters from the URL. If you encounter any technical issues, please take a screenshot and contact si8834ho-s@student.lu.se for troubleshooting.',
     font: 'Arial',
     units: undefined, 
     pos: [0, (- 0.2)], draggable: false, height: 0.035,  wrapWidth: 1.0, ori: 0.0,
@@ -565,7 +565,7 @@ async function experimentInit() {
   text_consent = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_consent',
-    text: 'INFORMATION ABOUT THIS STUDY\n\nThis study is conducted by a student at Lund University, Sweden, and aims to investigate how memory works. Participation takes approximately 14.5 minutes and is entirely voluntary. You may withdraw at any time by pressing [ESC].\n\nWe will collect your responses and Prolific ID. No sensitive personal data is collected. Your data will be stored securely within the EU under GDPR, and may be shared in anonymized form (with your Prolific ID removed) for academic research purposes. Your Prolific ID will be used only during the project and then permanently deleted.\n\nIf you wish to have your data deleted later, please contact the researcher.\n\nQuestions? Contact:\nSIMON HÖGBORG ROSENGREN (Researcher) – correspondence@himynameissimon.com\nPETER GÄRDENFORS (Supervisor) – peter.gardenfors@lucs.lu.se\n\nBy pressing [Y], you confirm that you have read this information, understand your rights, and consent to participate. Press [N] if you do not wish to take part.',
+    text: 'INFORMATION ABOUT THIS STUDY\n\nThis study is conducted by a student at Lund University, Sweden, and aims to investigate how memory works. Participation takes approximately 14.5 minutes and is entirely voluntary. You may withdraw at any time by pressing [ESC].\n\nWe will collect your responses and Prolific ID. No sensitive personal data is collected. Your data will be stored securely within the EU under GDPR, and may be shared in anonymized form (with your Prolific ID removed) for academic research purposes. Your Prolific ID will be used only during the project and then permanently deleted.\n\nIf you wish to have your data deleted later, please contact the researcher.\n\nQuestions? Contact:\nSIMON HÖGBORG ROSENGREN (Researcher) – si8834ho-s@student.lu.se\nPETER GÄRDENFORS (Supervisor) – peter.gardenfors@lucs.lu.se\n\nBy pressing [Y], you confirm that you have read this information, understand your rights, and consent to participate. Press [N] if you do not wish to take part.',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.034,  wrapWidth: 1.2, ori: 0.0,
@@ -718,7 +718,7 @@ async function experimentInit() {
   footer_failedCheck = new visual.TextStim({
     win: psychoJS.window,
     name: 'footer_failedCheck',
-    text: 'You may restart the experiment if you’d like to try again, or close the window and return your submission on Prolific. No data has been saved.\n\nPress [ESC] to exit the program.\n\nNOTE: If you believe this error was caused by a technical issue, please contact correspondence@himynameissimon.com. Thank you!',
+    text: 'You may restart the experiment if you’d like to try again, or close the window and return your submission on Prolific. No data has been saved.\n\nPress [ESC] to exit the program.\n\nNOTE: If you believe this error was caused by a technical issue, please contact si8834ho-s@student.lu.se. Thank you!',
     font: 'Arial',
     units: undefined, 
     pos: [0, (- 0.3)], draggable: false, height: 0.035,  wrapWidth: undefined, ori: 0.0,
@@ -1122,7 +1122,7 @@ async function experimentInit() {
   header_reflectionOther = new visual.TextStim({
     win: psychoJS.window,
     name: 'header_reflectionOther',
-    text: 'REFLECTIONS\n\nDo you have any thoughts about the experiment? Do you have any feedback for the test administrator? Please enter your comments in the text box below. Note: Your feedback is anonymous, and we will not be able to respond. If you would like a reply, please email correspondence@himynameissimon.com.',
+    text: 'REFLECTIONS\n\nDo you have any thoughts about the experiment? Do you have any feedback for the test administrator? Please enter your comments in the text box below. Note: Your feedback is anonymous, and we will not be able to respond. If you would like a reply, please email si8834ho-s@student.lu.se.',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.38], draggable: false, height: 0.028,  wrapWidth: undefined, ori: 0.0,
@@ -1179,7 +1179,7 @@ async function experimentInit() {
   text_debrief = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_debrief',
-    text: 'DEBRIEFING\n\nNote: Please do not close this window yet! Your data will only be saved once the experiment program has fully exited.\n\nFirst of all: thank you so much for your contribution to our study! Now that the experiment is over, we would like to explain its purpose. In 1995, McDermott and Roediger demonstrated that “false memories” could be induced by having participants study lists of words strongly associated with a “lure” word. For example, participants who studied words like “bed,” “nap,” and “night” often reported having seen the associated word “sleep,” even though the lure word was never actually included in the study material.\n\nThe purpose of this study was to investigate whether the likelihood of false memories can be predicted based on a word’s conceptual proximity to the other words in the list.\n\nThis project is expected to be completed in June 2025. If you are interested in reading the final report, feel free to reach out. You can email us at correspondence@himynameissimon.com.\n\nPress the [Spacebar] to continue.',
+    text: 'DEBRIEFING\n\nNote: Please do not close this window yet! Your data will only be saved once the experiment program has fully exited.\n\nFirst of all: thank you so much for your contribution to our study! Now that the experiment is over, we would like to explain its purpose. In 1995, McDermott and Roediger demonstrated that “false memories” could be induced by having participants study lists of words strongly associated with a “lure” word. For example, participants who studied words like “bed,” “nap,” and “night” often reported having seen the associated word “sleep,” even though the lure word was never actually included in the study material.\n\nThe purpose of this study was to investigate whether the likelihood of false memories can be predicted based on a word’s conceptual proximity to the other words in the list.\n\nThis project is expected to be completed in June 2025. If you are interested in reading the final report, feel free to reach out. You can email us at si8834ho-s@student.lu.se.\n\nPress the [Spacebar] to continue.',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
@@ -1195,7 +1195,7 @@ async function experimentInit() {
   text_endScreen = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_endScreen',
-    text: 'Thank You for Your Participation!\n\nWe truly appreciate your contribution to the study.\n\nMake sure you have a stable internet connection when your data is being saved. If you encounter any technical issues, take a screenshot of the error message and contact correspondence@himynameissimon.com.\n\nYou may now press the [Spacebar] to exit the experiment. Please do not close the window until you have received confirmation that your data has been saved. After the experiment, you will be redirected to Prolific’s page.',
+    text: 'Thank You for Your Participation!\n\nWe truly appreciate your contribution to the study.\n\nMake sure you have a stable internet connection when your data is being saved. If you encounter any technical issues, take a screenshot of the error message and contact si8834ho-s@student.lu.se.\n\nYou may now press the [Spacebar] to exit the experiment. Please do not close the window until you have received confirmation that your data has been saved. After the experiment, you will be redirected to Prolific’s page.',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,

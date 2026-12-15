@@ -44,7 +44,7 @@ To run it locally, open `mem_exp_v1c.psyexp` in PsychoPy 2024.2.4 and run it in 
 
 Changes from the version that was run:
 
-- The Prolific completion codes are replaced with `REDACTED`. The researcher's contact address in the instruction, consent, error, and debriefing texts has been updated from a former student address.
+- The Prolific completion codes are replaced with `REDACTED`. Nothing else has been changed.
 - The files are the version used in the second wave. The first wave differed only in the recognition instructions, which in the second wave end with the added sentence "Respond as quickly as possible without compromising the accuracy of your judgment."
 - During the first wave, after the ten sessions of 2 April 2025, the following details were changed: the estimated duration in the consent text, the wording of the audio check, a screen shown when the audio check fails, confirming the age entry with the Return key, and the font size of the consent text. None of these affect the memory task.
 
