@@ -258,8 +258,8 @@ tidy_fixed <- function(model) {
 
 ## 6a. Recognition ------------------------------------------------------------
 # Outcome: an "old" response. The model is parameterised so that the two
-# hypothesis tests are coefficients: the GoE slope for lures (false alarms,
-# H1a) and the GoE slope for targets (hits, H2a). Items are a random factor
+# quantities of interest are coefficients: the GoE slope for lures (false
+# alarms, H1a) and the GoE slope for targets (hits, veridical recognition). Items are a random factor
 # because GoE is a property of items.
 
 fit_recognition <- function(data, item_re = TRUE, extra = NULL) {
@@ -285,7 +285,7 @@ lrt_item <- anova(m_rec_noitem, m_rec)
 
 ## 6b. Free recall ------------------------------------------------------------
 # One Bernoulli observation per opportunity: a studied word can be recalled
-# (H2b); a non-studied category member can intrude (H1b).
+# (veridical recall); a non-studied category member can intrude (H1b).
 
 fit_recall <- function(data, extra = NULL) {
   rhs <- if (is.null(extra)) "goe_c" else paste("goe_c +", extra)
@@ -339,22 +339,42 @@ perm_hit       <- perm_goe(rc_hits)
 perm_intrusion_nofrag <- perm_goe(rc_intr %>% mutate(recalled = recalled * !fragment))
 
 ## 6d. Confirmatory tests, Holm-corrected ---------------------------------------
-# Recognition: GLMM simple slopes (H1a, H2a). Free recall: the baseline
-# permutation tests (H1b, H2b). The per-opportunity GLMMs of recall (m_intr,
-# m_hit) are reported as a complementary analysis.
+# One hypothesis (H1): typicality predicts false memory. Three tests bear on it
+# and are corrected together with the Holm method:
+#   H1a  false recognition: GoE slope for lures (GLMM)
+#   H1b  false recall: GoE of normed intrusions vs. baseline (permutation)
+#   bias lures vs. targets: does the GoE slope differ (likelihood ratio)?
+#        If typicality only made participants call typical words "old",
+#        the two slopes would be equal.
+# Veridical memory (GoE slope for targets; hits vs. baseline) is estimated and
+# not included in the correction: a significant effect there would count
+# against H1, and correcting for it would make H1 harder to falsify. The
+# per-opportunity GLMMs of recall (m_intr, m_hit) are a complementary analysis.
 
 perm_row <- function(pr, h, label) tibble(
   hypothesis = h, test = label, estimate = pr$diff, se = NA_real_, z = NA_real_,
   p = pr$p, or = NA_real_, or_low = NA_real_, or_high = NA_real_)
 
+lrt_row <- tibble(
+  hypothesis = "bias", test = "Lures vs. targets (GoE slopes differ)",
+  estimate = NA_real_, se = NA_real_, z = NA_real_,
+  p = lrt_interaction[["Pr(>Chisq)"]][2],
+  or = NA_real_, or_low = NA_real_, or_high = NA_real_)
+
 confirmatory <- bind_rows(
-  tidy_fixed(m_rec)  %>% filter(term == "typelure:goe_c")   %>% mutate(hypothesis = "H1a", test = "False recognition (lures)"),
+  tidy_fixed(m_rec) %>% filter(term == "typelure:goe_c") %>% mutate(hypothesis = "H1a", test = "False recognition (lures)"),
   perm_row(perm_intrusion, "H1b", "False recall (intrusions vs. baseline)"),
-  tidy_fixed(m_rec)  %>% filter(term == "typetarget:goe_c") %>% mutate(hypothesis = "H2a", test = "Veridical recognition (targets)"),
-  perm_row(perm_hit, "H2b", "Veridical recall (hits vs. baseline)")
+  lrt_row
 ) %>%
   mutate(p_holm = p.adjust(p, method = "holm")) %>%
   select(hypothesis, test, estimate, se, z, p, p_holm, or, or_low, or_high)
+
+veridical <- bind_rows(
+  tidy_fixed(m_rec) %>% filter(term == "typetarget:goe_c") %>% mutate(hypothesis = "veridical_recognition", test = "Veridical recognition (targets)"),
+  perm_row(perm_hit, "veridical_recall", "Veridical recall (hits vs. baseline)")
+) %>%
+  select(hypothesis, test, estimate, se, z, p, or, or_low, or_high)
+
 
 recall_glmm <- bind_rows(
   tidy_fixed(m_intr) %>% filter(term == "goe_c") %>% mutate(outcome = "intrusions"),
@@ -539,7 +559,8 @@ res <- list(
   n_trials_total = sum(recog_all$included_participant),
   n_trials = nrow(recog), n_anticipations = sum(recog_all$included_participant & recog_all$anticipation),
   desc_recognition = desc_recognition, desc_recall = desc_recall,
-  confirmatory = confirmatory, lrt_interaction = lrt_interaction, lrt_item = lrt_item,
+  confirmatory = confirmatory, veridical = veridical,
+  lrt_interaction = lrt_interaction, lrt_item = lrt_item,
   perm_intrusion = perm_intrusion, perm_hit = perm_hit,
   perm_intrusion_nofrag = perm_intrusion_nofrag, recall_glmm = recall_glmm,
   sens_recognition = sens_recognition, sens_recall = sens_recall
@@ -550,5 +571,6 @@ write_csv(recog_all, "output/recognition_trials.csv")
 write_csv(recall_items, "output/recall_opportunities.csv")
 write_csv(recall, "output/recall_responses.csv")
 write_csv(confirmatory, "output/confirmatory_tests.csv")
+write_csv(veridical, "output/veridical_memory_estimates.csv")
 write_csv(bind_rows(sens_recognition, sens_recall), "output/sensitivity_analyses.csv")
 write_csv(qc %>% select(-reflection), "output/participant_quality_checks.csv")

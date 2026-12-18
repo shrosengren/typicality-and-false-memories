@@ -27,7 +27,7 @@ From the repository root:
 Rscript R/analysis.R
 ```
 
-The script needs R with the packages `tidyverse`, `lme4`, and `stringdist`. The article's results were computed with R 4.5.2, tidyverse 2.0.0, lme4 1.1.37, and stringdist 0.9.15. The run takes about a minute. The permutation tests use a fixed seed, so the results are exact. The script writes tidy trial-level data sets and the result tables to `output/` (not tracked). The results of the confirmatory tests are in `output/confirmatory_tests.csv`, and those of the robustness checks in `output/sensitivity_analyses.csv`.
+The script needs R with the packages `tidyverse`, `lme4`, and `stringdist`. The article's results were computed with R 4.5.2, tidyverse 2.0.0, lme4 1.1.37, and stringdist 0.9.15. The run takes about a minute. The permutation tests use a fixed seed, so the results are exact. The script writes tidy trial-level data sets and the result tables to `output/` (not tracked). The confirmatory tests (three tests of the main hypothesis, Holm-corrected) are in `output/confirmatory_tests.csv`, the estimates for veridical memory in `output/veridical_memory_estimates.csv`, and the robustness checks in `output/sensitivity_analyses.csv`.
 
 ## Experiment
 
